@@ -197,6 +197,17 @@ const MASTRACODE_HOOK_EVENTS: [(&str, &str); 12] = [
     ("Stop", "idle"),
     ("SessionEnd", "release"),
 ];
+const GROK_HOOK_INSTALL_NAME: &str = if cfg!(windows) {
+    "herdr-agent-state.ps1"
+} else {
+    "herdr-agent-state.sh"
+};
+const GROK_HOOK_ASSET: &str = if cfg!(windows) {
+    include_str!("assets/grok/herdr-agent-state.ps1")
+} else {
+    include_str!("assets/grok/herdr-agent-state.sh")
+};
+const GROK_INTEGRATION_VERSION: u32 = 1;
 const INTEGRATION_VERSION_MARKER: &str = "HERDR_INTEGRATION_VERSION=";
 
 pub(crate) const INSTALL_WARNING_PREFIX: &str = "warning:";
